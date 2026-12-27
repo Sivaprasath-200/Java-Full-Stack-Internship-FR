@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Welcome')}"></head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="row justify-content-center align-items-center min-vh-75">
+        <div class="col-lg-8 text-center">
+            <span class="badge bg-primary mb-3 px-3 py-2">JV-LG-004 | Data Alcott Systems</span>
+            <h1 class="display-4 fw-bold text-dark mb-3">
+                <i class="bi bi-box-seam-fill text-primary me-2"></i>FULFILLMENT
+            </h1>
+            <p class="lead text-muted mb-4">
+                End-to-End Order Fulfillment, Warehouse Picking, Packing, Barcode Shipping &amp; Real-Time Delivery Tracking Platform.
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a th:href="@{/login}" class="btn btn-primary btn-lg px-4"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</a>
+                <a th:href="@{/register}" class="btn btn-outline-secondary btn-lg px-4"><i class="bi bi-person-plus me-2"></i>Register</a>
+            </div>
+        </div>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

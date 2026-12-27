@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Order Status')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <h2 class="fw-bold mb-4">Order Status Overview</h2>
+            <p class="text-muted">Use the Orders list to filter and update order statuses.</p>
+            <a th:href="@{/orders}" class="btn btn-primary">Go to Orders</a>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

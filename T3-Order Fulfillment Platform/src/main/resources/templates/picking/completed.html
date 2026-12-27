@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Completed Pickings')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <h2 class="fw-bold mb-4">Completed Picking Lists</h2>
+            <div class="card shadow-sm border-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light"><tr><th>Pick #</th><th>Order #</th><th>Completed At</th><th>Action</th></tr></thead>
+                        <tbody>
+                        <tr th:each="p : ${pickingLists}">
+                            <td th:text="${p.pickingCode}"></td>
+                            <td th:text="${p.order.orderNumber}"></td>
+                            <td th:text="${p.completedAt != null ? #temporals.format(p.completedAt, 'yyyy-MM-dd HH:mm') : '-'}"></td>
+                            <td><a th:href="@{/packing/pack/{orderId}(orderId=${p.order.id})}" class="btn btn-sm btn-primary">Proceed to Pack</a></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

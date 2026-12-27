@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Process Return')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <h2 class="fw-bold mb-4">Process Return for <span th:text="${ret.order.orderNumber}"></span></h2>
+            <form th:action="@{/returns/{id}/process(id=${ret.id})}" method="post" class="card shadow-sm border-0 p-4 col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-select">
+                        <option value="APPROVED">APPROVED</option>
+                        <option value="RECEIVED">RECEIVED</option>
+                        <option value="REFUNDED">REFUNDED</option>
+                        <option value="REJECTED">REJECTED</option>
+                    </select>
+                </div>
+                <div class="mb-3"><label class="form-label">Refund Amount ($)</label><input type="number" step="0.01" name="refundAmount" th:value="${ret.refundAmount}" class="form-control"></div>
+                <div class="mb-3"><label class="form-label">Notes</label><textarea name="notes" th:text="${ret.notes}" class="form-control" rows="2"></textarea></div>
+                <button type="submit" class="btn btn-primary">Update Return</button>
+            </form>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pack Order')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <h2 class="fw-bold mb-4">Pack Order <span th:text="${order.orderNumber}"></span></h2>
+            <form th:action="@{/packing/pack/{id}(id=${order.id})}" method="post" class="card shadow-sm border-0 p-4 col-md-8">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6"><label class="form-label">Package Weight (kg)</label><input type="number" step="0.01" name="packageWeight" class="form-control" required></div>
+                    <div class="col-md-6">
+                        <label class="form-label">Carrier</label>
+                        <select name="carrier" class="form-select">
+                            <option value="UPS">UPS</option>
+                            <option value="FedEx">FedEx</option>
+                            <option value="USPS">USPS</option>
+                            <option value="DHL">DHL</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4"><label class="form-label">Length (cm)</label><input type="number" step="0.1" name="dimensionsLength" class="form-control" value="30"></div>
+                    <div class="col-md-4"><label class="form-label">Width (cm)</label><input type="number" step="0.1" name="dimensionsWidth" class="form-control" value="20"></div>
+                    <div class="col-md-4"><label class="form-label">Height (cm)</label><input type="number" step="0.1" name="dimensionsHeight" class="form-control" value="15"></div>
+                    <div class="col-12"><label class="form-label">Packing Slip Notes</label><textarea name="packingSlip" class="form-control" rows="2"></textarea></div>
+                </div>
+                <button type="submit" class="btn btn-success">Complete Packing</button>
+            </form>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

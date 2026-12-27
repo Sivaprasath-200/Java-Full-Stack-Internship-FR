@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tracking Timeline')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold">Tracking: <span th:text="${shipment.trackingNumber}"></span></h2>
+                <a th:href="@{/tracking/{id}/update(id=${shipment.id})}" class="btn btn-primary">Add Tracking Update</a>
+            </div>
+            <div class="card shadow-sm border-0 p-4">
+                <div class="timeline">
+                    <div class="timeline-item" th:each="ev : ${events}">
+                        <div class="fw-bold" th:text="${ev.status.displayName} + ' — ' + ${ev.location}"></div>
+                        <div class="small text-muted" th:text="${#temporals.format(ev.timestamp, 'yyyy-MM-dd HH:mm')}"></div>
+                        <p class="mb-0 mt-1" th:text="${ev.description}"></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

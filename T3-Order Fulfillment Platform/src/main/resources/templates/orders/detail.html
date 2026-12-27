@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Order Detail')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold">Order <span th:text="${order.orderNumber}"></span></h2>
+                <span th:class="'badge fs-6 bg-' + ${order.status.badgeClass}" th:text="${order.status.displayName}"></span>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 p-3">
+                        <h5 class="fw-bold">Customer Info</h5>
+                        <p class="mb-1"><strong>Name:</strong> <span th:text="${order.customerName}"></span></p>
+                        <p class="mb-1"><strong>Email:</strong> <span th:text="${order.customerEmail}"></span></p>
+                        <p class="mb-1"><strong>Phone:</strong> <span th:text="${order.customerPhone}"></span></p>
+                        <p class="mb-0"><strong>Address:</strong> <span th:text="${order.shippingAddress}"></span></p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 p-3">
+                        <h5 class="fw-bold">Update Status</h5>
+                        <form th:action="@{/orders/{id}/status(id=${order.id})}" method="post" class="d-flex gap-2">
+                            <select name="status" class="form-select">
+                                <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.displayName}" th:selected="${s == order.status}"></option>
+                            </select>
+                            <button type="submit" class="btn btn-primary">Update</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-header bg-white fw-bold">Order Items</div>
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead class="table-light"><tr><th>SKU</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
+                        <tbody>
+                        <tr th:each="item : ${order.items}">
+                            <td th:text="${item.productSku}"></td>
+                            <td th:text="${item.productName}"></td>
+                            <td th:text="${item.quantity}"></td>
+                            <td th:text="'$' + ${item.unitPrice}"></td>
+                            <td th:text="'$' + ${item.totalPrice}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

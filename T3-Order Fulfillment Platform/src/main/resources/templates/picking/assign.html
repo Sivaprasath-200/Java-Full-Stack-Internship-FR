@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Assign Picker')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <h2 class="fw-bold mb-4">Assign Picker for <span th:text="${pickingList.pickingCode}"></span></h2>
+            <form th:action="@{/picking/{id}/assign(id=${pickingList.id})}" method="post" class="card shadow-sm border-0 p-4 col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Select Warehouse Staff</label>
+                    <select name="userId" class="form-select" required>
+                        <option th:each="u : ${warehouseStaff}" th:value="${u.id}" th:text="${u.name} + ' (' + ${u.email} + ')'"></option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Assign</button>
+            </form>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

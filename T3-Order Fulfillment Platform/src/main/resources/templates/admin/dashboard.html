@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Overview')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <h2 class="fw-bold mb-4">Admin Control Center</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3"><div class="card stat-card bg-primary text-white p-3"><div class="small">Total Orders</div><h2 th:text="${totalOrders}">0</h2></div></div>
+                <div class="col-md-3"><div class="card stat-card bg-warning text-dark p-3"><div class="small">Pending</div><h2 th:text="${pendingOrders}">0</h2></div></div>
+                <div class="col-md-3"><div class="card stat-card bg-info text-white p-3"><div class="small">In Transit</div><h2 th:text="${inTransitOrders}">0</h2></div></div>
+                <div class="col-md-3"><div class="card stat-card bg-success text-white p-3"><div class="small">Delivered</div><h2 th:text="${deliveredOrders}">0</h2></div></div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reports')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <h2 class="fw-bold mb-4">Fulfillment Analytics &amp; Reports</h2>
+            <div class="row g-3">
+                <div class="col-md-4"><div class="card p-3 shadow-sm border-0"><strong>Total Orders:</strong> <span th:text="${totalOrders}"></span></div></div>
+                <div class="col-md-4"><div class="card p-3 shadow-sm border-0"><strong>Pending:</strong> <span th:text="${pendingOrders}"></span></div></div>
+                <div class="col-md-4"><div class="card p-3 shadow-sm border-0"><strong>Picking:</strong> <span th:text="${pickingOrders}"></span></div></div>
+                <div class="col-md-4"><div class="card p-3 shadow-sm border-0"><strong>Packed:</strong> <span th:text="${packedOrders}"></span></div></div>
+                <div class="col-md-4"><div class="card p-3 shadow-sm border-0"><strong>Shipped:</strong> <span th:text="${shippedOrders}"></span></div></div>
+                <div class="col-md-4"><div class="card p-3 shadow-sm border-0"><strong>Delivered:</strong> <span th:text="${deliveredOrders}"></span></div></div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

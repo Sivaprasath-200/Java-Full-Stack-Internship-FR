@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Process Picking')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold">Picking <span th:text="${pickingList.pickingCode}"></span> (Order <span th:text="${pickingList.order.orderNumber}"></span>)</h2>
+                <button type="button" class="btn btn-outline-primary btn-sm" onclick="markAllPicked()">Mark All Picked</button>
+            </div>
+            <form th:action="@{/picking/{id}/process(id=${pickingList.id})}" method="post" class="card shadow-sm border-0 p-3">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="table-light"><tr><th>SKU</th><th>Product</th><th>Location</th><th>Required</th><th>Picked Qty</th><th>Status</th></tr></thead>
+                        <tbody>
+                        <tr th:each="item : ${pickingList.items}">
+                            <td th:text="${item.orderItem.productSku}"></td>
+                            <td th:text="${item.orderItem.productName}"></td>
+                            <td th:text="${item.warehouseLocation != null ? item.warehouseLocation.formattedLocation : 'Unassigned'}"></td>
+                            <td th:text="${item.orderItem.quantity}"></td>
+                            <td style="width:120px;">
+                                <input type="number" th:name="'qty_' + ${item.id}" th:value="${item.pickedQuantity}" min="0" th:max="${item.orderItem.quantity}" class="form-control picked-qty-input">
+                            </td>
+                            <td><span th:class="'badge bg-' + ${item.status.badgeClass}" th:text="${item.status.displayName}"></span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex gap-2 mt-3">
+                    <button type="submit" name="complete" value="false" class="btn btn-outline-primary">Save Progress</button>
+                    <button type="submit" name="complete" value="true" class="btn btn-success">Complete Picking</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/picking.js}"></script>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

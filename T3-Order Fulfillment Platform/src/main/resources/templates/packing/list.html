@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Packing')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <h2 class="fw-bold mb-4">Packing Station</h2>
+            <div class="card shadow-sm border-0 mb-4" th:if="${!#lists.isEmpty(readyToPackOrders)}">
+                <div class="card-header bg-white fw-bold">Orders Ready for Packing</div>
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead class="table-light"><tr><th>Order #</th><th>Customer</th><th>Action</th></tr></thead>
+                        <tbody>
+                        <tr th:each="o : ${readyToPackOrders}">
+                            <td th:text="${o.orderNumber}"></td>
+                            <td th:text="${o.customerName}"></td>
+                            <td><a th:href="@{/packing/pack/{id}(id=${o.id})}" class="btn btn-sm btn-primary">Pack Order</a></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">Packed Orders</div>
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead class="table-light"><tr><th>Order #</th><th>Weight (kg)</th><th>Carrier</th><th>Packed Date</th><th>Action</th></tr></thead>
+                        <tbody>
+                        <tr th:each="pk : ${packings}">
+                            <td th:text="${pk.order.orderNumber}"></td>
+                            <td th:text="${pk.packageWeight}"></td>
+                            <td th:text="${pk.carrier}"></td>
+                            <td th:text="${#temporals.format(pk.packingDate, 'yyyy-MM-dd HH:mm')}"></td>
+                            <td><a th:href="@{/packing/{id}(id=${pk.id})}" class="btn btn-sm btn-outline-primary">Slip</a></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

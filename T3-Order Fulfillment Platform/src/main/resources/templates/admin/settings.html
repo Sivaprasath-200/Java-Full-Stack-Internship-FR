@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Settings')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <h2 class="fw-bold mb-4">Platform Settings</h2>
+            <div class="card shadow-sm border-0 p-4">
+                <p class="mb-1"><strong>Application:</strong> FULFILLMENT (JV-LG-004)</p>
+                <p class="mb-1"><strong>Organization:</strong> Data Alcott Systems</p>
+                <p class="mb-0"><strong>Default Prefixes:</strong> ORD- / PK- / SH-</p>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Warehouse Locations')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold">Warehouse Locations</h2>
+                <div>
+                    <a th:href="@{/warehouse/zones}" class="btn btn-outline-secondary me-2">Zones</a>
+                    <a th:href="@{/warehouse/manage}" class="btn btn-primary">+ Add Location</a>
+                </div>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light"><tr><th>Zone</th><th>Aisle / Shelf / Bin</th><th>SKU</th><th>Qty / Max</th><th>Actions</th></tr></thead>
+                        <tbody>
+                        <tr th:each="l : ${locations}">
+                            <td th:text="${l.zone}"></td>
+                            <td th:text="'Aisle ' + ${l.aisle} + ', Shelf ' + ${l.shelf} + ', Bin ' + ${l.bin}"></td>
+                            <td th:text="${l.productSku}"></td>
+                            <td th:text="${l.quantity} + ' / ' + ${l.maxCapacity}"></td>
+                            <td><a th:href="@{/warehouse/manage(id=${l.id})}" class="btn btn-sm btn-outline-primary">Edit</a></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

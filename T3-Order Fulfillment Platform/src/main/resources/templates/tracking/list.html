@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Delivery Tracking')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <h2 class="fw-bold mb-4">Delivery Tracking</h2>
+            <div class="card shadow-sm border-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light"><tr><th>Tracking #</th><th>Order #</th><th>Carrier</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody>
+                        <tr th:each="s : ${shipments}">
+                            <td th:text="${s.trackingNumber}"></td>
+                            <td th:text="${s.order.orderNumber}"></td>
+                            <td th:text="${s.carrier}"></td>
+                            <td><span th:class="'badge bg-' + ${s.status.badgeClass}" th:text="${s.status.displayName}"></span></td>
+                            <td>
+                                <a th:href="@{/tracking/{id}(id=${s.id})}" class="btn btn-sm btn-primary">Timeline</a>
+                                <a th:href="@{/tracking/{id}/update(id=${s.id})}" class="btn btn-sm btn-outline-secondary">Add Event</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

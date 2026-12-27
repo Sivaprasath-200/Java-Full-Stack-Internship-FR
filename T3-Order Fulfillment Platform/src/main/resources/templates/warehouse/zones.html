@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Warehouse Zones')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <h2 class="fw-bold mb-4">Warehouse Zones</h2>
+            <form th:action="@{/warehouse/zones}" th:object="${newZone}" method="post" class="card shadow-sm border-0 p-3 mb-4">
+                <div class="row g-2">
+                    <div class="col-md-3"><input type="text" th:field="*{name}" class="form-control" placeholder="Zone Name" required></div>
+                    <div class="col-md-4"><input type="text" th:field="*{description}" class="form-control" placeholder="Description"></div>
+                    <div class="col-md-2"><input type="text" th:field="*{manager}" class="form-control" placeholder="Manager"></div>
+                    <div class="col-md-2"><input type="number" th:field="*{capacity}" class="form-control" placeholder="Capacity"></div>
+                    <div class="col-md-1"><button type="submit" class="btn btn-primary w-100">Add</button></div>
+                </div>
+            </form>
+            <div class="card shadow-sm border-0">
+                <table class="table mb-0">
+                    <thead class="table-light"><tr><th>Name</th><th>Description</th><th>Manager</th><th>Capacity</th></tr></thead>
+                    <tbody>
+                    <tr th:each="z : ${zones}">
+                        <td th:text="${z.name}"></td>
+                        <td th:text="${z.description}"></td>
+                        <td th:text="${z.manager}"></td>
+                        <td th:text="${z.capacity}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

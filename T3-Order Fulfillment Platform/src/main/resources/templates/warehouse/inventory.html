@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inventory')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <h2 class="fw-bold mb-4">Inventory Management</h2>
+            <div class="card shadow-sm border-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light"><tr><th>SKU</th><th>Product</th><th>Quantity</th><th>Reorder Level</th><th>Status</th><th>Adjust</th></tr></thead>
+                        <tbody>
+                        <tr th:each="inv : ${inventoryList}">
+                            <td th:text="${inv.productSku}"></td>
+                            <td th:text="${inv.productName}"></td>
+                            <td th:text="${inv.quantity} + ' ' + ${inv.unit}"></td>
+                            <td th:text="${inv.reorderLevel}"></td>
+                            <td>
+                                <span th:if="${inv.lowStock}" class="badge bg-danger">Low Stock</span>
+                                <span th:unless="${inv.lowStock}" class="badge bg-success">In Stock</span>
+                            </td>
+                            <td>
+                                <form th:action="@{/inventory/{id}/adjust(id=${inv.id})}" method="post" class="d-inline-flex gap-1">
+                                    <input type="number" name="delta" value="10" class="form-control form-control-sm" style="width:70px;">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Adjust</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

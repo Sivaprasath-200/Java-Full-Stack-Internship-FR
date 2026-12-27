@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Shipments')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold">Shipments</h2>
+                <a th:href="@{/shipping/create}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Create Shipment</a>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light"><tr><th>Tracking #</th><th>Order #</th><th>Carrier</th><th>Est. Delivery</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody>
+                        <tr th:each="s : ${shipments}">
+                            <td th:text="${s.trackingNumber}"></td>
+                            <td th:text="${s.order.orderNumber}"></td>
+                            <td th:text="${s.carrier}"></td>
+                            <td th:text="${s.estimatedDelivery}"></td>
+                            <td><span th:class="'badge bg-' + ${s.status.badgeClass}" th:text="${s.status.displayName}"></span></td>
+                            <td>
+                                <a th:href="@{/shipping/{id}(id=${s.id})}" class="btn btn-sm btn-outline-primary">Details</a>
+                                <a th:href="@{/shipping/{id}/label(id=${s.id})}" class="btn btn-sm btn-outline-secondary">Label</a>
+                                <a th:href="@{/tracking/{id}(id=${s.id})}" class="btn btn-sm btn-outline-info">Track</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

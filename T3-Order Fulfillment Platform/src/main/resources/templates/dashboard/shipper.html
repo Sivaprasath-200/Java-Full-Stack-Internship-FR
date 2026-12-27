@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Shipper Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <h2 class="fw-bold mb-4">Shipper Dashboard</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4"><div class="card stat-card bg-info text-white p-3"><div class="small">Active Shipments</div><h2 class="fw-bold mb-0" th:text="${activeShipments}">0</h2></div></div>
+                <div class="col-md-4"><div class="card stat-card bg-success text-white p-3"><div class="small">Delivered Orders</div><h2 class="fw-bold mb-0" th:text="${deliveredOrders}">0</h2></div></div>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">Recent Shipments</div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light"><tr><th>Tracking #</th><th>Carrier</th><th>Order #</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody>
+                        <tr th:each="s : ${shipments}">
+                            <td th:text="${s.trackingNumber}"></td>
+                            <td th:text="${s.carrier}"></td>
+                            <td th:text="${s.order.orderNumber}"></td>
+                            <td><span th:class="'badge bg-' + ${s.status.badgeClass}" th:text="${s.status.displayName}"></span></td>
+                            <td><a th:href="@{/shipping/{id}(id=${s.id})}" class="btn btn-sm btn-outline-primary">Details</a></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

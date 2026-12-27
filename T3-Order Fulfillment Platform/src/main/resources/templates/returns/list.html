@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Returns')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold">Returns</h2>
+                <a th:href="@{/returns/create}" class="btn btn-primary">+ New Return</a>
+            </div>
+            <div class="card shadow-sm border-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light"><tr><th>Order #</th><th>Reason</th><th>Refund</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                    <tr th:each="r : ${returns}">
+                        <td th:text="${r.order.orderNumber}"></td>
+                        <td th:text="${r.returnReason}"></td>
+                        <td th:text="'$' + ${r.refundAmount}"></td>
+                        <td><span class="badge bg-secondary" th:text="${r.status}"></span></td>
+                        <td><a th:href="@{/returns/{id}/process(id=${r.id})}" class="btn btn-sm btn-outline-primary">Process</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

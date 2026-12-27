@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('User Management')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-10 p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <h2 class="fw-bold mb-4">User Management</h2>
+            <div class="card shadow-sm border-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light"><tr><th>Name</th><th>Email</th><th>Role</th><th>Phone</th><th>Action</th></tr></thead>
+                    <tbody>
+                    <tr th:each="u : ${users}">
+                        <td th:text="${u.name}"></td>
+                        <td th:text="${u.email}"></td>
+                        <td><span class="badge bg-primary" th:text="${u.role}"></span></td>
+                        <td th:text="${u.phone}"></td>
+                        <td>
+                            <form th:action="@{/admin/users/{id}/role(id=${u.id})}" method="post" class="d-inline-flex gap-1">
+                                <select name="role" class="form-select form-select-sm">
+                                    <option value="ADMIN" th:selected="${u.role == 'ADMIN'}">ADMIN</option>
+                                    <option value="WAREHOUSE" th:selected="${u.role == 'WAREHOUSE'}">WAREHOUSE</option>
+                                    <option value="SHIPPER" th:selected="${u.role == 'SHIPPER'}">SHIPPER</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

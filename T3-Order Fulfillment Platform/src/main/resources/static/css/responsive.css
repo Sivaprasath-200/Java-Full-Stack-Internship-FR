@@ -1,0 +1,8 @@
+@media (max-width: 768px) {
+    .sidebar {
+        min-height: auto;
+    }
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+}
