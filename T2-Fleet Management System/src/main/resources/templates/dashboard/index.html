@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <h2 class="fw-bold mb-4">Fleet Operations Dashboard</h2>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card stat-card p-3">
+                        <div class="text-muted small">Total Vehicles</div>
+                        <div class="fs-3 fw-bold text-primary" th:text="${totalVehicles}">0</div>
+                        <div class="small text-success" th:text="${activeVehicles} + ' Active'">0 Active</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card p-3">
+                        <div class="text-muted small">Active Drivers</div>
+                        <div class="fs-3 fw-bold text-info" th:text="${activeDrivers}">0</div>
+                        <div class="small text-muted">Available & On Duty</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card p-3">
+                        <div class="text-muted small">Pending Maintenance</div>
+                        <div class="fs-3 fw-bold text-warning" th:text="${pendingMaintenance}">0</div>
+                        <div class="small text-muted">Scheduled / In Progress</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card p-3">
+                        <div class="text-muted small">Total Fuel & Cost</div>
+                        <div class="fs-3 fw-bold text-danger" th:text="'$' + ${totalCost}">$0</div>
+                        <div class="small text-muted" th:text="${totalFuelUsed} + ' L Used'">0 L Used</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h6 class="fw-bold mb-3">Cost Breakdown (Fuel vs Maintenance)</h6>
+                        <canvas id="costChart" height="160"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h6 class="fw-bold mb-3">Recent Vehicles</h6>
+                        <table class="table table-sm table-hover mb-0">
+                            <thead><tr><th>Reg. No</th><th>Model</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr th:each="v : ${recentVehicles}">
+                                    <td><a th:href="@{/vehicles/detail/{id}(id=${v.id})}" th:text="${v.registrationNumber}"></a></td>
+                                    <td th:text="${v.make + ' ' + v.model}"></td>
+                                    <td><span class="badge" th:classappend="'bg-' + ${v.status.badgeClass}" th:text="${v.status.label}"></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h6 class="fw-bold mb-3">Recent Drivers</h6>
+                        <table class="table table-sm table-hover mb-0">
+                            <thead><tr><th>Name</th><th>License</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr th:each="d : ${recentDrivers}">
+                                    <td th:text="${d.user.name}"></td>
+                                    <td th:text="${d.licenseNumber}"></td>
+                                    <td><span class="badge" th:classappend="'bg-' + ${d.status.badgeClass}" th:text="${d.status.label}"></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h6 class="fw-bold mb-3">Recent Maintenance</h6>
+                        <table class="table table-sm table-hover mb-0">
+                            <thead><tr><th>Vehicle</th><th>Type</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr th:each="m : ${recentMaintenance}">
+                                    <td th:text="${m.vehicle.registrationNumber}"></td>
+                                    <td th:text="${m.maintenanceType}"></td>
+                                    <td><span class="badge bg-secondary" th:text="${m.status}"></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script th:inline="javascript">
+    const fuelCost = /*[[${fuelCost}]]*/ 0;
+    const maintCost = /*[[${maintenanceCost}]]*/ 0;
+    new Chart(document.getElementById('costChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Fuel Cost ($)', 'Maintenance Cost ($)'],
+            datasets: [{
+                data: [fuelCost, maintCost],
+                backgroundColor: ['#0ea5e9', '#f59e0b']
+            }]
+        }
+    });
+</script>
+</body>
+</html>

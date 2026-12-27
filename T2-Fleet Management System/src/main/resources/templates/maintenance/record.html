@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Maintenance Record')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <h2 class="fw-bold mb-3">Maintenance Record Details</h2>
+            <div class="card p-4" style="max-width: 600px;">
+                <p><strong>Vehicle:</strong> <span th:text="${record.vehicle.registrationNumber}"></span></p>
+                <p><strong>Type:</strong> <span th:text="${record.maintenanceType}"></span></p>
+                <p><strong>Description:</strong> <span th:text="${record.description}"></span></p>
+                <p><strong>Scheduled Date:</strong> <span th:text="${record.scheduledDate}"></span></p>
+                <p><strong>Completed Date:</strong> <span th:text="${record.completedDate != null ? record.completedDate : 'Pending'}"></span></p>
+                <p><strong>Cost:</strong> <span th:text="'$' + ${record.cost}"></span></p>
+                <p><strong>Status:</strong> <span class="badge bg-info text-dark" th:text="${record.status}"></span></p>
+                <a th:href="@{/maintenance}" class="btn btn-outline-secondary">Back</a>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

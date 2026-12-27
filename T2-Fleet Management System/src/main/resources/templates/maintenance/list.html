@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Maintenance')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold">Maintenance & Reminders</h2>
+                <a th:href="@{/maintenance/schedule}" class="btn btn-primary">Schedule Maintenance</a>
+            </div>
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" th:text="${success}"></div>
+
+            <div class="card p-3 mb-4">
+                <h6 class="fw-bold mb-3">Maintenance Records</h6>
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Vehicle</th><th>Type</th><th>Scheduled</th><th>Cost</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr th:each="m : ${records}">
+                            <td th:text="${m.vehicle.registrationNumber}"></td>
+                            <td th:text="${m.maintenanceType}"></td>
+                            <td th:text="${m.scheduledDate}"></td>
+                            <td th:text="'$' + ${m.cost}"></td>
+                            <td><span class="badge bg-info text-dark" th:text="${m.status}"></span></td>
+                            <td>
+                                <a th:href="@{/maintenance/record/{id}(id=${m.id})}" class="btn btn-sm btn-outline-info">Details</a>
+                                <form th:if="${m.status != 'COMPLETED'}" th:action="@{/maintenance/status/{id}(id=${m.id})}" method="post" class="d-inline">
+                                    <input type="hidden" name="status" value="COMPLETED">
+                                    <button type="submit" class="btn btn-sm btn-outline-success">Complete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card p-3">
+                <h6 class="fw-bold mb-3">Upcoming Maintenance Reminders</h6>
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Vehicle</th><th>Reminder Type</th><th>Due Date</th></tr></thead>
+                    <tbody>
+                        <tr th:each="r : ${reminders}">
+                            <td th:text="${r.vehicle.registrationNumber}"></td>
+                            <td th:text="${r.reminderType}"></td>
+                            <td th:text="${r.reminderDate}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

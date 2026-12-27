@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Welcome')}"></head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}"><i class="bi bi-truck-front-fill text-info me-2"></i>FLEETPRO</a>
+        <div>
+            <a th:href="@{/login}" class="btn btn-outline-light btn-sm me-2">Sign In</a>
+            <a th:href="@{/register}" class="btn btn-info btn-sm">Register</a>
+        </div>
+    </div>
+</nav>
+<div class="container py-5 text-center">
+    <div class="py-5">
+        <span class="badge bg-info text-dark mb-3">Data Alcott Systems | JV-LG-003</span>
+        <h1 class="display-4 fw-bold text-dark">FLEETPRO Management System</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 680px;">
+            End-to-end fleet operations platform for vehicle tracking, driver assignments, preventive maintenance,
+            fuel efficiency analytics, route optimization, and compliance reporting.
+        </p>
+        <div class="mt-4">
+            <a th:href="@{/login}" class="btn btn-primary btn-lg px-4 me-2"><i class="bi bi-box-arrow-in-right me-2"></i>Launch Dashboard</a>
+            <a th:href="@{/register}" class="btn btn-outline-secondary btn-lg px-4">Create Account</a>
+        </div>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

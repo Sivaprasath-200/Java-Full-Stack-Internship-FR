@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <h2 class="fw-bold mb-4">Admin Control Panel</h2>
+            <div class="row g-3">
+                <div class="col-md-3"><div class="card p-3"><div class="text-muted small">Total Users</div><div class="fs-3 fw-bold" th:text="${totalUsers}"></div></div></div>
+                <div class="col-md-3"><div class="card p-3"><div class="text-muted small">Total Vehicles</div><div class="fs-3 fw-bold" th:text="${totalVehicles}"></div></div></div>
+                <div class="col-md-3"><div class="card p-3"><div class="text-muted small">Total Drivers</div><div class="fs-3 fw-bold" th:text="${totalDrivers}"></div></div></div>
+                <div class="col-md-3"><div class="card p-3"><div class="text-muted small">Total Fuel Cost</div><div class="fs-3 fw-bold text-danger" th:text="'$' + ${totalFuelCost}"></div></div></div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Add Driver')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <h2 class="fw-bold mb-3">Create Driver Profile</h2>
+            <div class="card p-4" style="max-width: 640px;">
+                <form th:action="@{/drivers/add}" th:object="${driverDto}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">User Account</label>
+                        <select th:field="*{userId}" class="form-select" required>
+                            <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.name + ' (' + u.email + ')'}"></option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">License Number</label>
+                        <input type="text" th:field="*{licenseNumber}" class="form-control" required>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Experience (Years)</label>
+                            <input type="number" th:field="*{experienceYears}" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Vehicle Type Qualification</label>
+                            <input type="text" th:field="*{vehicleType}" class="form-control" placeholder="Heavy Truck / SUV" required>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="text" th:field="*{phone}" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Status</label>
+                            <select th:field="*{status}" class="form-select">
+                                <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Driver</button>
+                    <a th:href="@{/drivers}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

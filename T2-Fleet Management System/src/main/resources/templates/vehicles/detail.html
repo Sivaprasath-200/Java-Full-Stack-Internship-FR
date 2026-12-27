@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Vehicle Detail')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold" th:text="${vehicle.registrationNumber + ' - ' + vehicle.make + ' ' + vehicle.model}"></h2>
+                <a th:href="@{/vehicles}" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card p-3">
+                        <h6 class="fw-bold">Specifications</h6>
+                        <p class="mb-1"><strong>Year:</strong> <span th:text="${vehicle.year}"></span></p>
+                        <p class="mb-1"><strong>Fuel Type:</strong> <span th:text="${vehicle.fuelType}"></span></p>
+                        <p class="mb-1"><strong>Mileage:</strong> <span th:text="${vehicle.mileage + ' km'}"></span></p>
+                        <p class="mb-1"><strong>Capacity:</strong> <span th:text="${vehicle.capacity}"></span></p>
+                        <p class="mb-0"><strong>Fuel Efficiency:</strong> <span th:text="${fuelEfficiency + ' km/L'}"></span></p>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card p-3">
+                        <h6 class="fw-bold">Insurance Records</h6>
+                        <table class="table table-sm mb-0">
+                            <thead><tr><th>Policy #</th><th>Provider</th><th>Valid Until</th><th>Coverage</th></tr></thead>
+                            <tbody>
+                                <tr th:each="ins : ${insuranceRecords}">
+                                    <td th:text="${ins.policyNumber}"></td>
+                                    <td th:text="${ins.provider}"></td>
+                                    <td th:text="${ins.endDate}"></td>
+                                    <td th:text="'$' + ${ins.coverageAmount}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

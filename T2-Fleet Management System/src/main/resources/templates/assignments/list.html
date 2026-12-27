@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Assignments')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold">Driver Assignments</h2>
+                <a sec:authorize="hasAnyRole('ADMIN','FLEET_MANAGER')" th:href="@{/assignments/assign}" class="btn btn-primary">Assign Driver</a>
+            </div>
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" th:text="${success}"></div>
+            <div class="card p-3">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Driver</th><th>Vehicle</th><th>Assigned Date</th><th>Status</th><th>Notes</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr th:each="a : ${assignments}">
+                            <td th:text="${a.driver.user.name}"></td>
+                            <td th:text="${a.vehicle.registrationNumber + ' (' + a.vehicle.model + ')'}"></td>
+                            <td th:text="${a.assignedDate}"></td>
+                            <td><span class="badge" th:classappend="${a.status == 'ACTIVE' ? 'bg-primary' : 'bg-success'}" th:text="${a.status}"></span></td>
+                            <td th:text="${a.notes}"></td>
+                            <td>
+                                <form th:if="${a.status == 'ACTIVE'}" th:action="@{/assignments/complete/{id}(id=${a.id})}" method="post">
+                                    <button type="submit" class="btn btn-sm btn-outline-success">Complete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

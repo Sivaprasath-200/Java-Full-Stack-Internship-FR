@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Vehicles')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold">Vehicles</h2>
+                <a sec:authorize="hasAnyRole('ADMIN','FLEET_MANAGER')" th:href="@{/vehicles/add}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i>Add Vehicle
+                </a>
+            </div>
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" th:text="${success}"></div>
+
+            <form method="get" th:action="@{/vehicles}" class="row g-2 mb-3">
+                <div class="col-md-5">
+                    <input type="text" name="keyword" th:value="${keyword}" class="form-control" placeholder="Search by reg. number, make, or model...">
+                </div>
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+                        <option value="">All Statuses</option>
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${s == selectedStatus}"></option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-outline-primary w-100">Filter</button>
+                </div>
+            </form>
+
+            <div class="card p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr><th>Reg. Number</th><th>Make & Model</th><th>Year</th><th>Fuel</th><th>Mileage</th><th>Status</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="v : ${vehicles}">
+                                <td class="fw-semibold" th:text="${v.registrationNumber}"></td>
+                                <td th:text="${v.make + ' ' + v.model}"></td>
+                                <td th:text="${v.year}"></td>
+                                <td th:text="${v.fuelType}"></td>
+                                <td th:text="${v.mileage + ' km'}"></td>
+                                <td><span class="badge" th:classappend="'bg-' + ${v.status.badgeClass}" th:text="${v.status.label}"></span></td>
+                                <td>
+                                    <a th:href="@{/vehicles/detail/{id}(id=${v.id})}" class="btn btn-sm btn-outline-info">View</a>
+                                    <a sec:authorize="hasAnyRole('ADMIN','FLEET_MANAGER')" th:href="@{/vehicles/edit/{id}(id=${v.id})}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                    <form sec:authorize="hasAnyRole('ADMIN','FLEET_MANAGER')" th:action="@{/vehicles/delete/{id}(id=${v.id})}" method="post" class="d-inline" onsubmit="return confirm('Delete this vehicle?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

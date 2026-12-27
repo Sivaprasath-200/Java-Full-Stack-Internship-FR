@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('User Management')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <h2 class="fw-bold mb-3">User Management</h2>
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" th:text="${success}"></div>
+            <div class="card p-3">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Change Role</th></tr></thead>
+                    <tbody>
+                        <tr th:each="u : ${users}">
+                            <td th:text="${u.name}"></td>
+                            <td th:text="${u.email}"></td>
+                            <td th:text="${u.phone}"></td>
+                            <td><span class="badge bg-dark" th:text="${u.role}"></span></td>
+                            <td>
+                                <form th:action="@{/admin/users/role/{id}(id=${u.id})}" method="post" class="d-flex gap-2">
+                                    <select name="role" class="form-select form-select-sm" style="width: 160px;">
+                                        <option value="ADMIN" th:selected="${u.role == 'ADMIN'}">ADMIN</option>
+                                        <option value="FLEET_MANAGER" th:selected="${u.role == 'FLEET_MANAGER'}">FLEET_MANAGER</option>
+                                        <option value="DRIVER" th:selected="${u.role == 'DRIVER'}">DRIVER</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

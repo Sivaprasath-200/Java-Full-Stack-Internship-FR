@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Routes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold">Routes</h2>
+                <a th:href="@{/routes/optimize}" class="btn btn-outline-primary">Open Route Optimizer</a>
+            </div>
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" th:text="${success}"></div>
+            <div class="row g-4">
+                <div class="col-md-8">
+                    <div class="card p-3">
+                        <table class="table table-hover mb-0">
+                            <thead><tr><th>Name</th><th>Start</th><th>End</th><th>Distance (km)</th><th>Est. Time (min)</th></tr></thead>
+                            <tbody>
+                                <tr th:each="r : ${routes}">
+                                    <td class="fw-semibold" th:text="${r.name}"></td>
+                                    <td th:text="${r.startLocation}"></td>
+                                    <td th:text="${r.endLocation}"></td>
+                                    <td th:text="${r.distance}"></td>
+                                    <td th:text="${r.estimatedTime}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3">
+                        <h6 class="fw-bold mb-3">Add Route</h6>
+                        <form th:action="@{/routes/add}" th:object="${newRoute}" method="post">
+                            <div class="mb-2"><label class="form-label small">Route Name</label><input type="text" th:field="*{name}" class="form-control form-control-sm" required></div>
+                            <div class="mb-2"><label class="form-label small">Start Location</label><input type="text" th:field="*{startLocation}" class="form-control form-control-sm" required></div>
+                            <div class="mb-2"><label class="form-label small">End Location</label><input type="text" th:field="*{endLocation}" class="form-control form-control-sm" required></div>
+                            <div class="mb-2"><label class="form-label small">Distance (km)</label><input type="number" step="0.1" th:field="*{distance}" class="form-control form-control-sm" required></div>
+                            <div class="mb-3"><label class="form-label small">Est. Time (min)</label><input type="number" th:field="*{estimatedTime}" class="form-control form-control-sm" required></div>
+                            <button type="submit" class="btn btn-primary btn-sm w-100">Add Route</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

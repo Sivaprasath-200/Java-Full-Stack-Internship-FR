@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Driver Detail')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <h2 class="fw-bold mb-3" th:text="${driver.user.name}"></h2>
+            <div class="card p-3 mb-4">
+                <p class="mb-1"><strong>License:</strong> <span th:text="${driver.licenseNumber}"></span></p>
+                <p class="mb-1"><strong>Experience:</strong> <span th:text="${driver.experienceYears + ' years'}"></span></p>
+                <p class="mb-0"><strong>Qualification:</strong> <span th:text="${driver.vehicleType}"></span></p>
+            </div>
+            <div class="card p-3">
+                <h6 class="fw-bold">Assignment History</h6>
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Vehicle</th><th>Date</th><th>Status</th><th>Notes</th></tr></thead>
+                    <tbody>
+                        <tr th:each="a : ${assignments}">
+                            <td th:text="${a.vehicle.registrationNumber}"></td>
+                            <td th:text="${a.assignedDate}"></td>
+                            <td th:text="${a.status}"></td>
+                            <td th:text="${a.notes}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

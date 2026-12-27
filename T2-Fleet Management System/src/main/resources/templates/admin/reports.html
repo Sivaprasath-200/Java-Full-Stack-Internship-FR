@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reports')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <h2 class="fw-bold mb-3">Fleet Reports & Exports</h2>
+            <div class="card p-4" style="max-width: 600px;">
+                <p><strong>Total Vehicles:</strong> <span th:text="${totalVehicles}"></span></p>
+                <p><strong>Total Fuel Used:</strong> <span th:text="${totalFuelUsed + ' L'}"></span></p>
+                <p><strong>Total Fuel Cost:</strong> <span th:text="'$' + ${totalFuelCost}"></span></p>
+                <p><strong>Total Maintenance Cost:</strong> <span th:text="'$' + ${totalMaintenanceCost}"></span></p>
+                <div class="d-flex gap-2 mt-3">
+                    <a th:href="@{/admin/reports/csv}" class="btn btn-outline-success"><i class="bi bi-filetype-csv me-1"></i>Export CSV</a>
+                    <a th:href="@{/admin/reports/pdf}" class="btn btn-outline-danger"><i class="bi bi-filetype-pdf me-1"></i>Export PDF</a>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

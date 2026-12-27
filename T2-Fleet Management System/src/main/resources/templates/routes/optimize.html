@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Route Optimizer')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+            <h2 class="fw-bold mb-3">Route Optimization</h2>
+            <form method="get" th:action="@{/routes/optimize}" class="card p-3 mb-4">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-3"><label class="form-label small">Start Location</label><input type="text" name="start" th:value="${start}" class="form-control"></div>
+                    <div class="col-md-3"><label class="form-label small">End Location</label><input type="text" name="end" th:value="${end}" class="form-control"></div>
+                    <div class="col-md-2">
+                        <label class="form-label small">Optimize By</label>
+                        <select name="criteria" class="form-select">
+                            <option value="distance" th:selected="${criteria == 'distance'}">Shortest Distance</option>
+                            <option value="time" th:selected="${criteria == 'time'}">Fastest Time</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Optimize</button></div>
+                </div>
+            </form>
+
+            <div th:if="${bestRoute != null}" class="alert alert-success">
+                <strong>Recommended Route:</strong> <span th:text="${bestRoute.name}"></span>
+                (<span th:text="${bestRoute.distance + ' km, ' + bestRoute.estimatedTime + ' min'}"></span>)
+            </div>
+
+            <div class="card p-3">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>Rank</th><th>Route</th><th>Start -> End</th><th>Distance</th><th>Est. Time</th><th>Est. Fuel Cost</th></tr></thead>
+                    <tbody>
+                        <tr th:each="r, iter : ${routes}">
+                            <td th:text="${iter.index + 1}"></td>
+                            <td class="fw-semibold" th:text="${r.name}"></td>
+                            <td th:text="${r.startLocation + ' -> ' + r.endLocation}"></td>
+                            <td th:text="${r.distance + ' km'}"></td>
+                            <td th:text="${r.estimatedTime + ' min'}"></td>
+                            <td th:text="'$' + ${T(com.fleet.util.FuelUtils).estimateRouteFuelCost(r.distance, avgKmPerLiter, pricePerLiter)}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
