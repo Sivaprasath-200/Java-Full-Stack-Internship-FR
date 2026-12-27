@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Orders & Shipments')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <h2 class="fw-bold mb-4">Orders &amp; Shipments</h2>
+            <div class="card p-3 mb-4">
+                <h6 class="fw-bold mb-3">Purchase Orders</h6>
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Order #</th><th>Supplier</th><th>Order Date</th><th>Total</th><th>Status</th><th>Delivery Date</th><th>Action</th></tr></thead>
+                    <tbody>
+                    <tr th:each="o : ${orders}">
+                        <td class="fw-semibold" th:text="${o.orderNumber}"></td>
+                        <td th:text="${o.supplier != null ? o.supplier.name : 'N/A'}"></td>
+                        <td th:text="${o.orderDate}"></td>
+                        <td th:text="${currency} + ${o.totalAmount}"></td>
+                        <td><span class="badge bg-info text-dark" th:text="${o.status}"></span></td>
+                        <td th:text="${o.deliveryDate}"></td>
+                        <td><a th:href="@{/orders/{id}(id=${o.id})}" class="btn btn-sm btn-outline-primary">View</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card p-3">
+                <h6 class="fw-bold mb-3">Active Shipments</h6>
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Tracking #</th><th>Carrier</th><th>Date</th><th>Location</th><th>Status</th></tr></thead>
+                    <tbody>
+                    <tr th:each="sh : ${shipments}">
+                        <td class="fw-semibold" th:text="${sh.trackingNumber}"></td>
+                        <td th:text="${sh.carrier}"></td>
+                        <td th:text="${sh.shipmentDate}"></td>
+                        <td th:text="${sh.location}"></td>
+                        <td><span class="badge bg-primary" th:text="${sh.status}"></span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

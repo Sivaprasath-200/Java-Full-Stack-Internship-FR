@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('System Settings')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <h2 class="fw-bold mb-4">System Settings</h2>
+            <div class="card p-4" style="max-width: 500px;">
+                <p><strong>Forecast Window:</strong> <span th:text="${appConfig.forecastWindow} + ' days'"></span></p>
+                <p><strong>KPI Refresh Interval:</strong> <span th:text="${appConfig.kpiRefreshInterval} + ' seconds'"></span></p>
+                <p class="mb-0"><strong>Currency Symbol:</strong> <span th:text="${appConfig.currency}"></span></p>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

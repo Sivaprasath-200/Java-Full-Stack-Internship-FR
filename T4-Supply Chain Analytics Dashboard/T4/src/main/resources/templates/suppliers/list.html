@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Suppliers')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Suppliers</h2>
+                <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/suppliers/add}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i> Add Supplier
+                </a>
+            </div>
+            <div th:if="${successMessage}" class="alert alert-success py-2" th:text="${successMessage}"></div>
+            <div class="card p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead><tr><th>Name</th><th>Contact</th><th>Email</th><th>Phone</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody>
+                        <tr th:each="s : ${suppliers}">
+                            <td><a th:href="@{/suppliers/{id}(id=${s.id})}" class="fw-semibold text-decoration-none" th:text="${s.name}"></a></td>
+                            <td th:text="${s.contact}"></td>
+                            <td th:text="${s.email}"></td>
+                            <td th:text="${s.phone}"></td>
+                            <td th:text="${s.performanceRating}"></td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${s.status.name() == 'ACTIVE'} ? 'bg-success' : (${s.status.name() == 'PENDING'} ? 'bg-warning text-dark' : 'bg-secondary')"
+                                      th:text="${s.status.label}"></span>
+                            </td>
+                            <td>
+                                <a th:href="@{/suppliers/{id}(id=${s.id})}" class="btn btn-sm btn-outline-primary">View</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

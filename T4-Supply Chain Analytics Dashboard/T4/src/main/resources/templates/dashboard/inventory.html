@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inventory Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <h2 class="fw-bold mb-3">Inventory Analytics</h2>
+            <p class="text-muted">Total Value: <strong th:text="${currency} + ${totalValue}"></strong> | Low Stock Alerts: <strong class="text-danger" th:text="${#lists.size(lowStockItems)}"></strong></p>
+            <div class="card p-3">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>SKU</th><th>Product</th><th>Category</th><th>Qty</th><th>Unit Price</th><th>Total Value</th><th>Status</th></tr></thead>
+                    <tbody>
+                    <tr th:each="item : ${items}">
+                        <td th:text="${item.sku}"></td>
+                        <td th:text="${item.productName}"></td>
+                        <td th:text="${item.category}"></td>
+                        <td th:text="${item.quantity}"></td>
+                        <td th:text="${currency} + ${item.unitPrice}"></td>
+                        <td th:text="${currency} + ${item.totalValue}"></td>
+                        <td>
+                            <span th:if="${item.lowStock}" class="badge bg-danger">Low Stock</span>
+                            <span th:unless="${item.lowStock}" class="badge bg-success">Healthy</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

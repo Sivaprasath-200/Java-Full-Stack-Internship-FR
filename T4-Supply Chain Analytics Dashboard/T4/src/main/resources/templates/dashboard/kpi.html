@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('KPI Metrics')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">KPI Metrics</h2>
+                <a th:href="@{/reports/download/kpi}" class="btn btn-sm btn-success">
+                    <i class="bi bi-file-earmark-excel me-1"></i> Download Excel
+                </a>
+            </div>
+            <div class="card p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr><th>Name</th><th>Category</th><th>Value</th><th>Target</th><th>Status</th><th>Updated</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="kpi : ${kpis}">
+                            <td class="fw-semibold" th:text="${kpi.name}"></td>
+                            <td th:text="${kpi.category}"></td>
+                            <td th:text="${kpi.value}"></td>
+                            <td th:text="${kpi.target}"></td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${kpi.statusLabel == 'Exceeds' || kpi.statusLabel == 'Above Target'} ? 'bg-success' : (${kpi.statusLabel == 'Near Target'} ? 'bg-warning text-dark' : 'bg-danger')"
+                                      th:text="${kpi.statusLabel}"></span>
+                            </td>
+                            <td class="small text-muted" th:text="${kpi.updatedAt}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

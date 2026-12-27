@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Supply Chain Overview</h2>
+                <a th:href="@{/reports/generate}" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-download me-1"></i> Export Reports
+                </a>
+            </div>
+
+            <!-- KPI Summary Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi-card p-3">
+                        <div class="text-muted small fw-semibold">On-Time Delivery</div>
+                        <div class="fs-3 fw-bold text-success mt-1" th:text="${summary.onTimeDeliveryRate} + '%'">98.4%</div>
+                        <div class="small text-muted"><i class="bi bi-arrow-up-right text-success"></i> Target: 95.0%</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi-card p-3">
+                        <div class="text-muted small fw-semibold">Total Inventory Value</div>
+                        <div class="fs-3 fw-bold text-primary mt-1" th:text="${currency} + ${#numbers.formatDecimal(summary.totalInventoryValue, 1, 'COMMA', 2, 'POINT')}">$0.00</div>
+                        <div class="small text-danger" th:text="${summary.lowStockCount} + ' low stock alerts'">0 low stock alerts</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi-card p-3">
+                        <div class="text-muted small fw-semibold">Avg Supplier Quality</div>
+                        <div class="fs-3 fw-bold text-info mt-1" th:text="${summary.avgSupplierQuality} + '%'">94.7%</div>
+                        <div class="small text-muted" th:text="${summary.activeSuppliers} + ' active suppliers'">4 active suppliers</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi-card p-3">
+                        <div class="text-muted small fw-semibold">Orders in Transit</div>
+                        <div class="fs-3 fw-bold text-warning mt-1" th:text="${summary.ordersInTransit}">0</div>
+                        <div class="small text-muted" th:text="'Cycle Time: ' + ${summary.avgOrderCycleTime} + ' days'">Cycle Time: 3.2 days</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-8">
+                    <div class="card p-3">
+                        <h6 class="fw-bold mb-3">On-Time Delivery Trend (%)</h6>
+                        <div style="height: 260px;"><canvas id="deliveryTrendChart"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card p-3">
+                        <h6 class="fw-bold mb-3">Cost Breakdown by Category</h6>
+                        <div style="height: 260px;"><canvas id="costBreakdownChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Target vs Current Table -->
+            <div class="card p-3">
+                <h6 class="fw-bold mb-3">KPI Target vs. Current Tracking</h6>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th>KPI Name</th>
+                            <th>Category</th>
+                            <th>Current</th>
+                            <th>Target</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="kpi : ${kpis}">
+                            <td class="fw-semibold" th:text="${kpi.name}">On-Time Delivery</td>
+                            <td th:text="${kpi.category}">Logistics</td>
+                            <td th:text="${kpi.value}">98.4</td>
+                            <td th:text="${kpi.target}">95.0</td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${kpi.statusLabel == 'Exceeds' || kpi.statusLabel == 'Above Target'} ? 'bg-success' : (${kpi.statusLabel == 'Near Target'} ? 'bg-warning text-dark' : 'bg-danger')"
+                                      th:text="${kpi.statusLabel}">Exceeds</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:inline="javascript">
+    const trendLabels = /*[[${summary.deliveryTrendLabels}]]*/ ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const trendValues = /*[[${summary.deliveryTrendValues}]]*/ [94.2, 95.1, 96.0, 95.8, 97.3, 98.4];
+    initLineChart('deliveryTrendChart', trendLabels, trendValues, 'On-Time Delivery %');
+
+    const costMap = /*[[${summary.costByCategory}]]*/ {};
+    initDoughnutChart('costBreakdownChart', Object.keys(costMap), Object.values(costMap));
+</script>
+</body>
+</html>

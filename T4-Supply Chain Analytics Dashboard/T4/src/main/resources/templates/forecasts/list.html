@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Demand Forecasts')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Demand Forecasts</h2>
+                <div class="d-flex gap-2">
+                    <a th:href="@{/reports/download/forecasts}" class="btn btn-sm btn-success"><i class="bi bi-file-earmark-excel me-1"></i> Export</a>
+                    <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/forecasts/create}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i> New Forecast</a>
+                </div>
+            </div>
+            <div th:if="${successMessage}" class="alert alert-success py-2" th:text="${successMessage}"></div>
+            <div class="card p-3">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Product</th><th>SKU</th><th>Period</th><th>Predicted</th><th>Actual</th><th>Confidence</th><th>Accuracy</th></tr></thead>
+                    <tbody>
+                    <tr th:each="f : ${forecasts}">
+                        <td class="fw-semibold" th:text="${f.productName}"></td>
+                        <td th:text="${f.sku}"></td>
+                        <td th:text="${f.forecastPeriod}"></td>
+                        <td th:text="${f.predictedDemand}"></td>
+                        <td th:text="${f.actualDemand != null ? f.actualDemand : '-'}"></td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${f.confidenceScore.name() == 'HIGH'} ? 'bg-success' : (${f.confidenceScore.name() == 'MEDIUM'} ? 'bg-warning text-dark' : 'bg-danger')"
+                                  th:text="${f.confidenceScore.label}"></span>
+                        </td>
+                        <td th:text="${f.accuracyPercentage} + '%'"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

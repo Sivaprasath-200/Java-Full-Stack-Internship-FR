@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Forecasts Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <h2 class="fw-bold mb-3">Demand Forecasts Overview</h2>
+            <p class="text-muted">Average Forecast Accuracy: <strong th:text="${avgAccuracy} + '%'">87.3%</strong></p>
+            <div class="card p-3">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Product</th><th>SKU</th><th>Period</th><th>Predicted</th><th>Actual</th><th>Confidence</th><th>Accuracy</th></tr></thead>
+                    <tbody>
+                    <tr th:each="f : ${forecasts}">
+                        <td th:text="${f.productName}"></td>
+                        <td th:text="${f.sku}"></td>
+                        <td th:text="${f.forecastPeriod}"></td>
+                        <td th:text="${f.predictedDemand}"></td>
+                        <td th:text="${f.actualDemand != null ? f.actualDemand : '-'}"></td>
+                        <td><span class="badge bg-info text-dark" th:text="${f.confidenceScore.label}"></span></td>
+                        <td th:text="${f.accuracyPercentage} + '%'"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

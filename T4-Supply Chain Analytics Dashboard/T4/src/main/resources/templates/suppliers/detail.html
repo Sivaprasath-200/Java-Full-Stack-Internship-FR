@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Supplier Detail')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <h2 class="fw-bold mb-3" th:text="${supplier.name}">Supplier Name</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h6 class="fw-bold">Contact &amp; Status</h6>
+                        <p class="mb-1"><strong>Contact:</strong> <span th:text="${supplier.contact}"></span></p>
+                        <p class="mb-1"><strong>Email:</strong> <span th:text="${supplier.email}"></span></p>
+                        <p class="mb-1"><strong>Phone:</strong> <span th:text="${supplier.phone}"></span></p>
+                        <p class="mb-0"><strong>Address:</strong> <span th:text="${supplier.address}"></span></p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h6 class="fw-bold">Performance Scorecard</h6>
+                        <p class="mb-1"><strong>On-Time Delivery:</strong> <span th:text="${performance.onTimeDelivery} + '%'"></span></p>
+                        <p class="mb-1"><strong>Quality Score:</strong> <span th:text="${performance.qualityScore}"></span></p>
+                        <p class="mb-1"><strong>Overall Score:</strong> <span th:text="${performance.overallScore}"></span></p>
+                        <p class="mb-0"><strong>Tier:</strong> <span class="badge bg-info text-dark" th:text="${performance.performanceTier}"></span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-3">
+                <h6 class="fw-bold mb-3">Risk Assessments</h6>
+                <table class="table table-sm mb-3">
+                    <thead><tr><th>Category</th><th>Level</th><th>Mitigation Plan</th></tr></thead>
+                    <tbody>
+                    <tr th:each="r : ${risks}">
+                        <td th:text="${r.riskCategory}"></td>
+                        <td><span class="badge bg-warning text-dark" th:text="${r.riskLevel}"></span></td>
+                        <td th:text="${r.mitigationPlan}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <form th:action="@{/suppliers/{id}/risk(id=${supplier.id})}" th:object="${newRisk}" method="post" class="row g-2">
+                    <div class="col-md-3"><input type="text" th:field="*{riskCategory}" class="form-control form-control-sm" placeholder="Risk Category" required/></div>
+                    <div class="col-md-2">
+                        <select th:field="*{riskLevel}" class="form-select form-select-sm">
+                            <option value="LOW">LOW</option>
+                            <option value="MEDIUM">MEDIUM</option>
+                            <option value="HIGH">HIGH</option>
+                        </select>
+                    </div>
+                    <div class="col-md-5"><input type="text" th:field="*{mitigationPlan}" class="form-control form-control-sm" placeholder="Mitigation Plan" required/></div>
+                    <div class="col-md-2"><button type="submit" class="btn btn-sm btn-primary w-100">Add Risk</button></div>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

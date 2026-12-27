@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inventory Detail')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <h2 class="fw-bold mb-3" th:text="${item.productName} + ' (' + ${item.sku} + ')'"></h2>
+            <div th:if="${successMessage}" class="alert alert-success py-2" th:text="${successMessage}"></div>
+            <div class="card p-4" style="max-width: 500px;">
+                <p><strong>Category:</strong> <span th:text="${item.category}"></span></p>
+                <p><strong>Current Quantity:</strong> <span th:text="${item.quantity}"></span></p>
+                <p><strong>Unit Price:</strong> <span th:text="${currency} + ${item.unitPrice}"></span></p>
+                <p><strong>Total Value:</strong> <span th:text="${currency} + ${item.totalValue}"></span></p>
+                <form th:action="@{/inventory/{id}/update-stock(id=${item.id})}" method="post" class="d-flex gap-2 mt-3">
+                    <input type="number" name="quantity" th:value="${item.quantity}" min="0" class="form-control" required/>
+                    <button type="submit" class="btn btn-primary">Update Stock</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
