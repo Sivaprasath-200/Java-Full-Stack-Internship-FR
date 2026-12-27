@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Trainings')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 col-lg-10 p-4">
+            <h3 class="fw-bold mb-4"><i class="bi bi-mortarboard me-2 text-primary"></i>Training Programs</h3>
+            <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+            <div class="card border-0 shadow-sm p-4 mb-4" sec:authorize="hasAnyRole('ADMIN','HR')">
+                <h5 class="fw-bold mb-3">Create Training</h5>
+                <form th:action="@{/trainings/create}" method="post" class="row g-3">
+                    <div class="col-md-4"><input type="text" name="name" class="form-control" placeholder="Training Name" required></div>
+                    <div class="col-md-4"><input type="text" name="trainer" class="form-control" placeholder="Trainer" required></div>
+                    <div class="col-md-4"><input type="number" name="capacity" class="form-control" value="25" required></div>
+                    <div class="col-md-3"><input type="date" name="startDate" class="form-control" required></div>
+                    <div class="col-md-3"><input type="date" name="endDate" class="form-control" required></div>
+                    <div class="col-md-6"><input type="text" name="description" class="form-control" placeholder="Description"></div>
+                    <div class="col-12"><button type="submit" class="btn btn-primary">Create Training</button></div>
+                </form>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6" th:each="t : ${trainings}">
+                    <div class="card border-0 shadow-sm p-3 h-100">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="fw-bold" th:text="${t.name}"></h5>
+                            <span class="badge bg-primary align-self-start" th:text="${t.status}"></span>
+                        </div>
+                        <p class="text-muted small mb-2" th:text="${t.description}"></p>
+                        <div class="small mb-3">
+                            <strong>Trainer:</strong> <span th:text="${t.trainer}"></span> |
+                            <strong>Dates:</strong> <span th:text="${t.startDate + ' to ' + t.endDate}"></span>
+                        </div>
+                        <form th:action="@{/trainings/enroll/{id}(id=${t.id})}" method="post">
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Enroll Now</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

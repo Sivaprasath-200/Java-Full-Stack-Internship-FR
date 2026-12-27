@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Employee Form')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 col-lg-10 p-4">
+            <h3 class="fw-bold mb-4" th:text="${employeeDto.id != null ? 'Edit Employee' : 'Add Employee'}"></h3>
+            <div class="card border-0 shadow-sm p-4">
+                <form th:action="@{/employees/save}" th:object="${employeeDto}" method="post">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Employee ID</label>
+                            <input type="text" class="form-control" th:field="*{employeeId}" placeholder="EMP-005">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('employeeId')}" th:errors="*{employeeId}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">First Name</label>
+                            <input type="text" class="form-control" th:field="*{firstName}">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Last Name</label>
+                            <input type="text" class="form-control" th:field="*{lastName}">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" class="form-control" th:field="*{email}">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Phone</label>
+                            <input type="text" class="form-control" th:field="*{phone}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Date of Birth</label>
+                            <input type="date" class="form-control" th:field="*{dateOfBirth}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Gender</label>
+                            <select class="form-select" th:field="*{gender}">
+                                <option value="">-- Select --</option>
+                                <option th:each="g : ${genders}" th:value="${g}" th:text="${g}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Department</label>
+                            <select class="form-select" th:field="*{departmentId}">
+                                <option value="">-- Select Department --</option>
+                                <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Position</label>
+                            <input type="text" class="form-control" th:field="*{position}">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('position')}" th:errors="*{position}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Join Date</label>
+                            <input type="date" class="form-control" th:field="*{joinDate}">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('joinDate')}" th:errors="*{joinDate}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Status</label>
+                            <select class="form-select" th:field="*{status}">
+                                <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Monthly Base Salary ($)</label>
+                            <input type="number" step="0.01" class="form-control" th:field="*{salary}">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Bank Account</label>
+                            <input type="text" class="form-control" th:field="*{bankAccount}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Address</label>
+                            <input type="text" class="form-control" th:field="*{address}">
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary me-2"><i class="bi bi-check-lg me-1"></i> Save</button>
+                        <a th:href="@{/employees}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

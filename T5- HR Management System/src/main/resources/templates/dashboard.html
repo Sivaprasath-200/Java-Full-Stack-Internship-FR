@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 col-lg-10 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h3 class="fw-bold mb-0">Dashboard</h3>
+                    <p class="text-muted small mb-0" th:text="'Welcome back, ' + ${currentUser.name} + ' (' + ${currentUser.role} + ')'"></p>
+                </div>
+                <a th:href="@{/notifications}" class="btn btn-outline-primary position-relative">
+                    <i class="bi bi-bell"></i> Notifications
+                    <span th:if="${unreadNotifications > 0}" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" th:text="${unreadNotifications}"></span>
+                </a>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi-card p-3">
+                        <div class="text-muted small fw-semibold">Total Employees</div>
+                        <div class="fs-2 fw-bold text-primary" th:text="${totalEmployees}">0</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi-card p-3">
+                        <div class="text-muted small fw-semibold">Pending Leave Requests</div>
+                        <div class="fs-2 fw-bold text-warning" th:text="${pendingLeaves}">0</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi-card p-3">
+                        <div class="text-muted small fw-semibold">Monthly Payroll Total</div>
+                        <div class="fs-2 fw-bold text-success" th:text="'$' + ${monthlyPayrollTotal}">$0</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi-card p-3">
+                        <div class="text-muted small fw-semibold">Avg Performance / Depts</div>
+                        <div class="fs-2 fw-bold text-info" th:text="${avgRating + ' ★ / ' + departmentCount}"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4">
+                <h5 class="fw-bold mb-3">Employees by Department</h5>
+                <canvas id="deptChart" height="100"></canvas>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:inline="javascript">
+    const deptNames = /*[[${deptNames}]]*/ [];
+    const deptCounts = /*[[${deptCounts}]]*/ [];
+    new Chart(document.getElementById('deptChart'), {
+        type: 'bar',
+        data: {
+            labels: deptNames,
+            datasets: [{
+                label: 'Employees',
+                data: deptCounts,
+                backgroundColor: '#3b82f6',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        }
+    });
+</script>
+</body>
+</html>

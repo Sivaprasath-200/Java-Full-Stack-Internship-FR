@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Leave Management')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 col-lg-10 p-4">
+            <h3 class="fw-bold mb-4"><i class="bi bi-calendar-check me-2 text-primary"></i>Leave Management</h3>
+
+            <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+            <div class="row g-3 mb-4" th:if="${balances != null}">
+                <div class="col-md-4" th:each="bal : ${balances}">
+                    <div class="card border-0 shadow-sm p-3">
+                        <div class="small text-muted fw-semibold" th:text="${bal.leaveType + ' LEAVE (' + bal.year + ')'}"></div>
+                        <div class="fs-4 fw-bold text-primary" th:text="${bal.remainingDays + ' / ' + bal.totalDays + ' days'}"></div>
+                        <div class="small text-muted" th:text="'Used: ' + ${bal.usedDays} + ' days'"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4 mb-4">
+                <h5 class="fw-bold mb-3">Apply for Leave</h5>
+                <form th:action="@{/leaves/apply}" th:object="${leaveDto}" method="post" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold small">Leave Type</label>
+                        <select class="form-select" th:field="*{leaveType}" required>
+                            <option th:each="t : ${leaveTypes}" th:value="${t}" th:text="${t}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold small">Start Date</label>
+                        <input type="date" class="form-control" th:field="*{startDate}" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold small">End Date</label>
+                        <input type="date" class="form-control" th:field="*{endDate}" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold small">Reason</label>
+                        <input type="text" class="form-control" th:field="*{reason}" placeholder="Reason for leave" required>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i> Submit Request</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Employee</th>
+                            <th>Type</th>
+                            <th>Dates</th>
+                            <th>Days</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th sec:authorize="hasAnyRole('ADMIN','HR','MANAGER')">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="lr : ${leaves}">
+                            <td class="fw-semibold" th:text="${lr.employee.fullName}"></td>
+                            <td th:text="${lr.leaveType}"></td>
+                            <td th:text="${lr.startDate + ' to ' + lr.endDate}"></td>
+                            <td th:text="${lr.totalDays}"></td>
+                            <td th:text="${lr.reason}"></td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${lr.status.name() == 'APPROVED' ? 'bg-success' : (lr.status.name() == 'REJECTED' ? 'bg-danger' : 'bg-warning text-dark')}"
+                                      th:text="${lr.status}"></span>
+                            </td>
+                            <td sec:authorize="hasAnyRole('ADMIN','HR','MANAGER')">
+                                <div th:if="${lr.status.name() == 'PENDING'}" class="d-flex gap-1">
+                                    <form th:action="@{/leaves/approve/{id}(id=${lr.id})}" method="post">
+                                        <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i></button>
+                                    </form>
+                                    <form th:action="@{/leaves/reject/{id}(id=${lr.id})}" method="post">
+                                        <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-x-lg"></i></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

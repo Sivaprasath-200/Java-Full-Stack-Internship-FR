@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Department Form')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/layout :: sidebar}"></div>
+        <main class="col-md-9 col-lg-10 p-4">
+            <h3 class="fw-bold mb-4" th:text="${departmentDto.id != null ? 'Edit Department' : 'Add Department'}"></h3>
+            <div class="card border-0 shadow-sm p-4" style="max-width: 650px;">
+                <form th:action="@{/departments/save}" th:object="${departmentDto}" method="post">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Department Name</label>
+                        <input type="text" class="form-control" th:field="*{name}">
+                        <div class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea class="form-control" rows="3" th:field="*{description}"></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Department Manager</label>
+                        <select class="form-select" th:field="*{managerId}">
+                            <option value="">-- Unassigned --</option>
+                            <option th:each="e : ${employees}" th:value="${e.id}" th:text="${e.fullName + ' (' + e.employeeId + ')'}"></option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary me-2">Save</button>
+                    <a th:href="@{/departments}" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
